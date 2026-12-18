@@ -5,7 +5,7 @@
 
   <iframe
     className="video"
-    src="https://www.youtube.com/embed/live_stream?channel=UC0HRiH4OijxaVbtsGQ64hsQ&autoplay=1&mute=1&playsinline=1"
+    src="https://www.youtube.com/@SidhNathdeSewadar"
     title="Sidh Nath De Sewadar Live"
     allow="autoplay; encrypted-media; picture-in-picture"
     allowFullScreen
