@@ -135,7 +135,7 @@ export default function Home() {
     style={{ display: "inline-block" }}
   >
     <img
-      src="/gaurav-bhardwaaj.webp.jpg"
+      src="/gaurav-bhardwaj.webp.jpg"
       alt="Gaurav Bhardwaj Music"
       style={{
         width: "100%",
