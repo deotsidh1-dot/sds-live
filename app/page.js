@@ -24,7 +24,7 @@ export default function Home() {
         textAlign: "center"
       }}>
         <img
-          src="/SDS%20Circular%20Blue%20Emblem.png"
+          src="/sds-logo.png"
           alt="SDS LIVE Logo"
           style={{
             width: "90px",
