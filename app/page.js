@@ -97,7 +97,7 @@ export default function Home() {
       </section>
 
       <section id="live" style={{ padding: "30px 15px", textAlign: "center" }}>
-        <h2 style={{ color: "#c90016" }}>🔴 LIVE DARSHAN</h2>
+        <h2 style={{ color: "#c90016" }}>🔴 LIVE NOW</h2>
         <p>Baba Balak Nath Ji Live Telecast</p>
         <div style={{
           width: "100%",
