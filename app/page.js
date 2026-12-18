@@ -120,19 +120,43 @@ export default function Home() {
         </div>
       </section>
 
-      <section style={{
-        background: "#fff1f1",
-        padding: "30px 15px",
-        textAlign: "center"
-      }}>
-        <h2 style={{ color: "#c90016" }}>ADVERTISEMENT</h2>
-        <p>Business Advertisement Coming Soon</p>
-        <p>Apne Business di Advertisement layi Contact Karo</p>
-        <a href="tel:9878712618"
-          style={{ color: "#c90016", fontWeight: "bold" }}>
-          9878712618
-        </a>
-      </section>
+      
+<section style={{
+  background: "#fff1f1",
+  padding: "30px 15px",
+  textAlign: "center"
+}}>
+  <h2 style={{ color: "#c90016" }}>ADVERTISEMENT</h2>
+
+  <a
+    href="https://www.instagram.com/gauravbhardwaajmusics/"
+    target="_blank"
+    rel="noreferrer"
+    style={{ display: "inline-block" }}
+  >
+    <img
+      src="/gaurav-bhardwaaj.webp.jpg"
+      alt="Gaurav Bhardwaj Music"
+      style={{
+        width: "100%",
+        maxWidth: "850px",
+        height: "auto",
+        borderRadius: "12px",
+        cursor: "pointer"
+      }}
+    />
+  </a>
+
+  <p><strong>Gaurav Bhardwaj Music</strong></p>
+  <p>Instagram Profile Visit Karne Layee Photo Te Click Karo</p>
+
+  <p>Apne Business di Advertisement layi Contact Karo</p>
+  <a href="tel:9878712618"
+    style={{ color: "#c90016", fontWeight: "bold" }}>
+    9878712618
+  </a>
+</section>
+
 
       <section style={{ padding: "30px 15px", textAlign: "center" }}>
         <h2 style={{ color: "#c90016" }}>LATEST VIDEOS</h2>
