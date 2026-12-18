@@ -1,68 +1,94 @@
 
 export default function Home() {
   return (
-    <main style={{fontFamily:"Arial", color:"#222"}}>
+    <main style={{
+      fontFamily: "Arial",
+      background: "#fff",
+      color: "#222",
+      textAlign: "center"
+    }}>
+
       <header style={{
-        background:"#d71920",
-        color:"white",
-        padding:"20px",
-        textAlign:"center"
+        background: "#b5121b",
+        color: "white",
+        padding: "18px"
       }}>
         <h1>SDS LIVE</h1>
-        <p>ਤੁਹਾਡੀ ਆਪਣੀ ਪੰਜਾਬੀ ਨਿਊਜ਼ ਵੈੱਬਸਾਈਟ</p>
-        <p>Punjab | Hindi | Breaking News</p>
+        <p>ਸਿੱਧਨਾਥ ਦੇ ਸੇਵਾਦਾਰ</p>
+        <p>🙏 ਜੈ ਬਾਬਾ ਬਾਲਕ ਨਾਥ ਜੀ 🙏</p>
       </header>
 
-      <nav style={{
-        background:"#222",
-        color:"white",
-        padding:"14px",
-        textAlign:"center"
-      }}>
-        Home　 Punjab News　 City News　 Live TV　 Contact
-      </nav>
-
-      <section style={{
-        padding:"35px 15px",
-        textAlign:"center",
-        background:"#fff3f3"
-      }}>
-        <h2>Welcome to SDS LIVE</h2>
-        <h3>ਪੰਜਾਬ ਦੀ ਹਰ ਖ਼ਬਰ, ਸਭ ਤੋਂ ਪਹਿਲਾਂ</h3>
-        <p>Punjab News | City News | Live Events</p>
-        <button style={{
-          background:"#d71920",
-          color:"white",
-          padding:"13px 25px",
-          border:0,
-          borderRadius:"5px"
-        }}>
-          Watch Live TV
-        </button>
+      <section>
+        <img
+          src="/baba-ji.webp"
+          alt="Baba Balak Nath Ji"
+          style={{
+            width: "100%",
+            maxHeight: "650px",
+            objectFit: "contain",
+            display: "block",
+            background: "#fff"
+          }}
+        />
       </section>
 
-      <section style={{padding:"25px"}}>
-        <h2 style={{color:"#d71920"}}>Latest News</h2>
-        <p>ਤਾਜ਼ਾ ਖ਼ਬਰਾਂ ਜਲਦੀ ਹੀ ਇੱਥੇ ਦਿਖਾਈਆਂ ਜਾਣਗੀਆਂ।</p>
-        <hr/>
-        <h2 style={{color:"#d71920"}}>24×7 Live TV</h2>
-        <p>Watch SDS LIVE News and Events.</p>
-        <h2 style={{color:"#d71920"}}>City News</h2>
-        <p>ਲੁਧਿਆਣਾ | ਜਲੰਧਰ | ਅੰਮ੍ਰਿਤਸਰ | ਪਟਿਆਲਾ</p>
-        <h2 style={{color:"#d71920"}}>Reporter Login</h2>
-        <p>City reporters can upload local news.</p>
+      <section style={{
+        padding: "20px",
+        background: "#fff5e9"
+      }}>
+        <h2>🙏 ਜੈ ਬਾਬਾ ਬਾਲਕ ਨਾਥ ਜੀ 🙏</h2>
+        <p>ਬਾਬਾ ਜੀ ਦੀ ਕਿਰਪਾ ਸਭ ਉੱਤੇ ਬਣੀ ਰਹੇ।</p>
+      </section>
+
+      <section style={{padding: "20px"}}>
+        <h2>Advertisement</h2>
+        <p>ਇੱਥੇ SDS LIVE ਵੱਲੋਂ ਇਸ਼ਤਿਹਾਰ ਦਿਖਾਏ ਜਾਣਗੇ।</p>
+      </section>
+
+      <section style={{
+        background: "#222",
+        color: "white",
+        padding: "20px"
+      }}>
+        <h2>🔴 SDS LIVE TV</h2>
+
+        <div style={{
+          background: "#444",
+          aspectRatio: "16/9",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center"
+        }}>
+          YouTube Live Video ਇੱਥੇ ਚੱਲੇਗੀ
+        </div>
+
+        <a
+          href="https://www.youtube.com/@SDSLIVE"
+          target="_blank"
+          style={{
+            display: "inline-block",
+            background: "red",
+            color: "white",
+            padding: "14px 25px",
+            margin: "20px",
+            textDecoration: "none",
+            borderRadius: "5px"
+          }}
+        >
+          ▶ SUBSCRIBE SDS LIVE
+        </a>
       </section>
 
       <footer style={{
-        background:"#222",
-        color:"white",
-        padding:"25px",
-        textAlign:"center"
+        background: "#111",
+        color: "white",
+        padding: "20px"
       }}>
         <h3>SDS LIVE</h3>
-        <p>sidhnathdesewadar.com</p>
-        <p>© 2026 SDS LIVE. All Rights Reserved.</p>
+        <p>Contact: 9878712618</p>
+        <p>© 2026 SDS LIVE</p>
       </footer>
+
     </main>
   );
 }
