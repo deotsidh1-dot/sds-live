@@ -19,7 +19,7 @@ export default function Home() {
     }}>
       
       <header style={{
-backgroundImage: "linear-gradient(rgba(40,20,0,0.35), rgba(40,20,0,0.35)), url('/sds-header-bg.webp')",
+backgroundImage: "linear-gradient(rgba(40,20,0,0.35), rgba(40,20,0,0.35)), url('/_DSC6389.JPG')",
 backgroundSize: "cover",
 backgroundPosition: "center",
 backgroundRepeat: "no-repeat",        
