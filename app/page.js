@@ -60,6 +60,32 @@ export default function Home() {
         ))}
       </nav>
 
+    
+      <div style={{
+        background: "#c90016",
+        color: "white",
+        padding: "12px 0",
+        overflow: "hidden",
+        whiteSpace: "nowrap"
+      }}>
+        <div style={{
+          display: "inline-block",
+          paddingLeft: "100%",
+          animation: "sdsSlide 20s linear infinite",
+          fontWeight: "bold",
+          fontSize: "16px"
+        }}>
+          🔴 LATEST UPDATE: Baba Balak Nath Ji Live Darshan | Mata Rani Jagran | Upcoming Programs | New Bhajan | SDS LIVE
+        </div>
+
+        <style>{`
+          @keyframes sdsSlide {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(100vw); }
+          }
+        `}</style>
+      </div>
+
       <section id="home" style={{
         background: "#fff4f4",
         textAlign: "center",
