@@ -19,8 +19,11 @@ export default function Home() {
     }}>
       
       <header style={{
-        background: "#c90016",
-        color: "white",
+backgroundImage: "linear-gradient(rgba(40,20,0,0.35), rgba(40,20,0,0.35)), url('/sds-header-bg.webp')",
+backgroundSize: "cover",
+backgroundPosition: "center",
+backgroundRepeat: "no-repeat",        
+color: "white",
         padding: "12px 15px",
         textAlign: "center"
       }}>
