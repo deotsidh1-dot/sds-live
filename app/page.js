@@ -3,49 +3,7 @@ export default function Home() {
   const channelId = "UCmWngvHpsQ1i04I6fDHXBgQ";
   const channelUrl = "https://www.youtube.com/@SidhNathdeSewadar";
 
-      <section id="gallery" style={{
-        padding: "35px 15px",
-        background: "#fff4f4",
-        textAlign: "center"
-      }}>
-        <h2 style={{ color: "#c90016" }}>PHOTO GALLERY</h2>
-        <p>SDS LIVE - Our Events & Memories</p>
-
-        <div style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-          gap: "15px",
-          maxWidth: "1000px",
-          margin: "auto"
-        }}>
-          {[
-            "_DSC5995.JPG",
-            "_DSC5997.JPG",
-            "_DSC6010.JPG",
-            "_DSC6012.JPG"
-          ].map((photo) => (
-            <a
-              key={photo}
-              href={`/gallery/${photo}`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <img
-                src={`/gallery/${photo}`}
-                alt="SDS LIVE Event Photo"
-                style={{
-                  width: "100%",
-                  height: "230px",
-                  objectFit: "cover",
-                  borderRadius: "10px",
-                  border: "2px solid #ddd"
-                }}
-              />
-            </a>
-          ))}
-        </div>
-      </section>
-
+      
   const videos = [
     { title: "Baba Balak Nath Ji Live", category: "LIVE DARSHAN" },
     { title: "Jai Baba Balak Nath Ji", category: "BHAJAN" },
@@ -129,6 +87,48 @@ export default function Home() {
         `}</style>
       </div>
 
+                  <section id="gallery" style={{
+        padding: "35px 15px",
+        background: "#fff4f4",
+        textAlign: "center"
+      }}>
+        <h2 style={{ color: "#c90016" }}>PHOTO GALLERY</h2>
+        <p>SDS LIVE - Our Events & Memories</p>
+
+        <div style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+          gap: "15px",
+          maxWidth: "1000px",
+          margin: "auto"
+        }}>
+          {[
+            "_DSC5995.JPG",
+            "_DSC5997.JPG",
+            "_DSC6010.JPG",
+            "_DSC6012.JPG"
+          ].map((photo) => (
+            <a
+              key={photo}
+              href={`/gallery/${photo}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <img
+                src={`/gallery/${photo}`}
+                alt="SDS LIVE Event Photo"
+                style={{
+                  width: "100%",
+                  height: "230px",
+                  objectFit: "cover",
+                  borderRadius: "10px",
+                  border: "2px solid #ddd"
+                }}
+              />
+            </a>
+          ))}
+        </div>
+      </section>
       <section id="home" style={{
         background: "#fff4f4",
         textAlign: "center",
