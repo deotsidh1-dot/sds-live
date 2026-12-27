@@ -292,7 +292,7 @@
         .services-grid, .why-grid { grid-template-columns: repeat(2, 1fr); }
         .videos-grid { grid-template-columns: 1fr 1fr; }
         .live-grid { grid-template-columns: 1fr; gap: 36px; }
-        nav.main-nav { display: none; }
+        /* nav mobile te dusri row vich dikhega (thalle v3 CSS) */
       }
       @media (max-width: 640px) {
         section { padding: 52px 0; }
@@ -344,6 +344,15 @@
       .share-float{position:fixed;right:10px;top:42%;z-index:65;display:flex;flex-direction:column;gap:8px}
       .share-float a,.share-float button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:.78rem;text-decoration:none;border:0;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.3);font-family:inherit}
       @media (max-width:700px){.share-float{display:none}}
+      .quick-row{display:none}
+      @media (max-width:980px){
+        .header-in{flex-wrap:wrap;row-gap:6px;padding:6px 0 10px}
+        nav.main-nav{display:flex;order:3;width:100%;flex-wrap:wrap;gap:6px;justify-content:center}
+        nav.main-nav a{padding:8px 12px;min-height:40px;font-size:.95rem}
+        .quick-row{display:flex;gap:12px;justify-content:center;margin:16px 16px 2px}
+        .quick-btn{flex:1;max-width:220px;padding:15px 10px;border-radius:999px;font-weight:900;font-size:1.15rem;color:#fff;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+        .quick-news{background:#c62828}.quick-aarti{background:#ef6c00}
+      }
       .vid-subhead{font-size:1.45rem;margin:34px 0 16px}
       .pop-thumb{width:100%;aspect-ratio:16/9;object-fit:cover}
       .latest-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:18px;box-shadow:var(--shadow);background:#000}
@@ -365,6 +374,10 @@
         <a class="social-btn social-yt" href="https://www.youtube.com/@sidhnathdesewadar?sub_confirmation=1" target="_blank" rel="noopener">▶ YouTube Subscribe Karo</a>
         <a class="social-btn social-fb" href="https://www.facebook.com/share/1Lq9TFfuUX/" target="_blank" rel="noopener">f Facebook Follow Karo</a>
         <a class="social-btn social-ig" href="https://www.instagram.com/sidhnathdesewadarsdslive/" target="_blank" rel="noopener">◎ Instagram Follow Karo</a>
+      </div>
+      <div class="quick-row">
+        <a class="quick-btn quick-news" href="/news" target="_top">📰 NEWS</a>
+        <a class="quick-btn quick-aarti" href="/aarti" target="_top">🪔 AARTI</a>
       </div>
     </section>
 
