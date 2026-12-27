@@ -30,9 +30,7 @@ export async function generateMetadata({ params }) {
     };
   }
 
-  const description = (post.details || post.headline || "")
-    .replace(/\s+/g, " ")
-    .slice(0, 160);
+  const description = "SDS LIVE ਦੀ ਪੂਰੀ ਧਾਰਮਿਕ ਖ਼ਬਰ ਪੜ੍ਹਨ ਲਈ ਲਿੰਕ ਖੋਲ੍ਹੋ।";
 
   const image =
     typeof post.photo === "string" &&
