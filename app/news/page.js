@@ -270,8 +270,8 @@ export default function NewsPage() {
     type="button"
     onClick={() => {
       const text =
-        p.headline + "\n" + p.details +
-        "\nhttps://www.sidhnathdesewadar.com/news/" + p.id;
+        p.headline +
+"\nhttps://www.sidhnathdesewadar.com/news/" + p.id;
 
       if (navigator.share) {
         navigator.share({
