@@ -231,8 +231,8 @@ export default function NewsPage() {
 }}>
   <a
     href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
-      p.headline + "\n" + p.details +
-      "\nhttps://www.sidhnathdesewadar.com/news/" + p.id
+      p.headline +
+"\nhttps://www.sidhnathdesewadar.com/news/" + p.id
     )}`}
     target="_blank"
     rel="noopener noreferrer"
