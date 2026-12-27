@@ -222,6 +222,81 @@ export default function NewsPage() {
         📍 {t.place}: {p.place} &nbsp; 🙏 {t.organiser}: {p.organiser}
       </p>
       <p style={S.details}>{p.details}</p>
+
+<div style={{
+  display: "flex",
+  gap: "10px",
+  flexWrap: "wrap",
+  marginTop: "16px"
+}}>
+  <a
+    href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
+      p.headline + "\n" + p.details +
+      "\nhttps://www.sidhnathdesewadar.com/news"
+    )}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    style={{
+      background: "#25D366",
+      color: "#fff",
+      padding: "11px 16px",
+      borderRadius: "8px",
+      textDecoration: "none",
+      fontWeight: "bold"
+    }}
+  >
+    WhatsApp Share
+  </a>
+
+  <a
+    href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
+      "https://www.sidhnathdesewadar.com/news"
+    )}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    style={{
+      background: "#1877F2",
+      color: "#fff",
+      padding: "11px 16px",
+      borderRadius: "8px",
+      textDecoration: "none",
+      fontWeight: "bold"
+    }}
+  >
+    Facebook Share
+  </a>
+
+  <button
+    type="button"
+    onClick={() => {
+      const text =
+        p.headline + "\n" + p.details +
+        "\nhttps://www.sidhnathdesewadar.com/news";
+
+      if (navigator.share) {
+        navigator.share({
+          title: p.headline,
+          text: text
+        }).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(text);
+        alert("News copied!");
+      }
+    }}
+    style={{
+      background: "#444",
+      color: "#fff",
+      padding: "11px 16px",
+      border: "none",
+      borderRadius: "8px",
+      fontWeight: "bold",
+      cursor: "pointer"
+    }}
+  >
+    Other Share
+  </button>
+</div>
+
       {extra}
     </article>
   );
