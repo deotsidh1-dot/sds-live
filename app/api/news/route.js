@@ -17,7 +17,43 @@ export const dynamic = "force-dynamic";
 const POST_FIELDS =
   "id,programme_type,programme_date,place,organiser,headline,details,photo_base64,status,created_at";
 
-export async function GET() {
+
+export async function GET(req) {
+  if (!configReady()) {
+    return json({ error: "News setup haje poora nahi hoya." }, 500);
+  }
+
+  try {
+    const url = new URL(req.url);
+    const id = url.searchParams.get("id");
+
+    // Single news by ID
+    if (id) {
+      const rows = await db.select(
+        "news_posts",
+        `select=${POST_FIELDS}&id=eq.${encodeURIComponent(id)}&status=eq.approved&limit=1`
+      );
+
+      if (!rows.length) {
+        return json({ error: "News nahi mili." }, 404);
+      }
+
+      return json({ post: publicPost(rows[0]) });
+    }
+
+    // All approved news
+    const rows = await db.select(
+      "news_posts",
+      `select=${POST_FIELDS}&status=eq.approved&order=created_at.desc&limit=50`
+    );
+
+    return json({ posts: rows.map(publicPost) });
+
+  } catch (e) {
+    return json({ error: "Khabran load nahi hoyian. Dobara try karo." }, 500);
+  }
+}
+
   if (!configReady()) {
     return json({ error: "News setup haje poora nahi hoya." }, 500);
   }
