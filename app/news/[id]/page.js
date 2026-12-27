@@ -14,7 +14,8 @@ async function getNews(id) {
 
     const data = await res.json();
     return data.post || null;
-  } catch {
+  } catch (error) {
+    console.error("News metadata error:", error);
     return null;
   }
 }
@@ -23,41 +24,62 @@ export async function generateMetadata({ params }) {
   const { id } = await params;
   const post = await getNews(id);
 
+  const pageUrl = `${SITE_URL}/news/${encodeURIComponent(id)}`;
+
   if (!post) {
     return {
-      title: "SDS LIVE News",
-      description: "Read religious news on SDS LIVE.",
+      metadataBase: new URL(SITE_URL),
+      title: "SDS LIVE Religious News",
+      description: "ਪੰਜਾਬ ਦੀਆਂ ਧਾਰਮਿਕ ਖ਼ਬਰਾਂ ਪੜ੍ਹੋ — SDS LIVE.",
+      openGraph: {
+        title: "SDS LIVE Religious News",
+        description: "ਪੰਜਾਬ ਦੀਆਂ ਧਾਰਮਿਕ ਖ਼ਬਰਾਂ ਪੜ੍ਹੋ — SDS LIVE.",
+        url: pageUrl,
+        siteName: "SDS LIVE",
+        type: "article",
+      },
     };
   }
 
-  const description = "SDS LIVE ਦੀ ਪੂਰੀ ਧਾਰਮਿਕ ਖ਼ਬਰ ਪੜ੍ਹਨ ਲਈ ਲਿੰਕ ਖੋਲ੍ਹੋ।";
+  const title = `${post.headline || "Religious News"} | SDS LIVE`;
+  const description =
+    "SDS LIVE ਦੀ ਪੂਰੀ ਧਾਰਮਿਕ ਖ਼ਬਰ ਪੜ੍ਹਨ ਲਈ ਲਿੰਕ ਖੋਲ੍ਹੋ।";
 
   const image =
     typeof post.photo === "string" &&
-    post.photo.startsWith("https://")
-      ? post.photo
-      : typeof post.photo === "string" &&
-        post.photo.startsWith("http://")
+    /^https?:\/\//i.test(post.photo)
       ? post.photo
       : null;
 
   return {
-    title: `${post.headline} | SDS LIVE`,
+    metadataBase: new URL(SITE_URL),
+    title,
     description,
     alternates: {
-      canonical: `${SITE_URL}/news/${id}`,
+      canonical: pageUrl,
     },
     openGraph: {
-      title: post.headline,
+      title: post.headline || title,
       description,
-      url: `${SITE_URL}/news/${id}`,
+      url: pageUrl,
       siteName: "SDS LIVE",
       type: "article",
-      ...(image ? { images: [{ url: image }] } : {}),
+      ...(image
+        ? {
+            images: [
+              {
+                url: image,
+                width: 1200,
+                height: 630,
+                alt: post.headline || "SDS LIVE News",
+              },
+            ],
+          }
+        : {}),
     },
     twitter: {
       card: image ? "summary_large_image" : "summary",
-      title: post.headline,
+      title,
       description,
       ...(image ? { images: [image] } : {}),
     },
