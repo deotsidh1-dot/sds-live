@@ -232,7 +232,7 @@ export default function NewsPage() {
   <a
     href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
       p.headline + "\n" + p.details +
-      "\nhttps://www.sidhnathdesewadar.com/news"
+      "\nhttps://www.sidhnathdesewadar.com/news/" + p.id
     )}`}
     target="_blank"
     rel="noopener noreferrer"
@@ -250,7 +250,7 @@ export default function NewsPage() {
 
   <a
     href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
-      "https://www.sidhnathdesewadar.com/news"
+      "https://www.sidhnathdesewadar.com/news/" + p.id
     )}`}
     target="_blank"
     rel="noopener noreferrer"
@@ -271,7 +271,7 @@ export default function NewsPage() {
     onClick={() => {
       const text =
         p.headline + "\n" + p.details +
-        "\nhttps://www.sidhnathdesewadar.com/news";
+        "\nhttps://www.sidhnathdesewadar.com/news/" + p.id;
 
       if (navigator.share) {
         navigator.share({
