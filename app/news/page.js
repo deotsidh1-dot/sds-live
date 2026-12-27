@@ -235,9 +235,9 @@ export default function NewsPage() {
           marginTop: "16px"
         }}>
           <a
-            href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
-              p.headline + "\n" + newsUrl
-            )}`}
+            href={`https://wa.me/?text=${encodeURIComponent(
+  p.headline + "\n" + newsUrl
+)}`}
             target="_blank"
             rel="noopener noreferrer"
             style={{
