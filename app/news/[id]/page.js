@@ -1,5 +1,5 @@
 
-import NewsDetailsClient from "./NewsDetailsClient.js";
+import NewsDetailsClient from "./NewsDetailsClient";
 
 const SITE_URL = "https://www.sidhnathdesewadar.com";
 
@@ -34,8 +34,10 @@ export async function generateMetadata({ params }) {
 
   const image =
     typeof post.photo === "string" &&
-    (post.photo.startsWith("https://") ||
-      post.photo.startsWith("http://"))
+    post.photo.startsWith("https://")
+      ? post.photo
+      : typeof post.photo === "string" &&
+        post.photo.startsWith("http://")
       ? post.photo
       : null;
 
@@ -64,5 +66,6 @@ export async function generateMetadata({ params }) {
 
 export default async function SingleNewsPage({ params }) {
   const { id } = await params;
+
   return <NewsDetailsClient id={id} />;
 }
