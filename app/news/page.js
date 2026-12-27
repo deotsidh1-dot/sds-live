@@ -213,97 +213,92 @@ export default function NewsPage() {
     } catch (e) { setMsg(e.message); }
   }
 
-  const card = (p, extra) => (
-    <article key={p.id} style={S.card}>
-      {p.photo && <img src={p.photo} alt="" style={S.img} />}
-      <div style={S.badge}>{p.programme_type}</div>
-      <h3 style={S.h3}>{p.headline}</h3>
-      <p style={S.meta}>
-        {p.programme_date && <>📅 {t.date}: {p.programme_date} &nbsp;</>}
-        📍 {t.place}: {p.place} &nbsp; 🙏 {t.organiser}: {p.organiser}
-      </p>
-      <p style={S.details}>{p.details}</p>
+  const card = (p, extra) => {
+    const newsUrl =
+      "https://www.sidhnathdesewadar.com/news/" + encodeURIComponent(p.id);
 
-      <div style={{
-        display: "flex",
-        gap: "10px",
-        flexWrap: "wrap",
-        marginTop: "16px"
-      }}>
-        <a
-          href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
-            p.headline + "\n" + p.details +
-            "\nhttps://www.sidhnathdesewadar.com/news/" + encodeURIComponent(p.id)
-          )}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{
-            background: "#25D366",
-            color: "#fff",
-            padding: "11px 16px",
-            borderRadius: "8px",
-            textDecoration: "none",
-            fontWeight: "bold"
-          }}
-        >
-          WhatsApp Share
-        </a>
+    return (
+      <article key={p.id} style={S.card}>
+        {p.photo && <img src={p.photo} alt="" style={S.img} />}
+        <div style={S.badge}>{p.programme_type}</div>
+        <h3 style={S.h3}>{p.headline}</h3>
+        <p style={S.meta}>
+          {p.programme_date && <>📅 {t.date}: {p.programme_date} &nbsp;</>}
+          📍 {t.place}: {p.place} &nbsp; 🙏 {t.organiser}: {p.organiser}
+        </p>
+        <p style={S.details}>{p.details}</p>
 
-        <a
-          href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
-            "https://www.sidhnathdesewadar.com/news/" + encodeURIComponent(p.id)
-          )}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{
-            background: "#1877F2",
-            color: "#fff",
-            padding: "11px 16px",
-            borderRadius: "8px",
-            textDecoration: "none",
-            fontWeight: "bold"
-          }}
-        >
-          Facebook Share
-        </a>
+        <div style={{
+          display: "flex",
+          gap: "10px",
+          flexWrap: "wrap",
+          marginTop: "16px"
+        }}>
+          <a
+            href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
+              p.headline + "\n" + newsUrl
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              background: "#25D366",
+              color: "#fff",
+              padding: "11px 16px",
+              borderRadius: "8px",
+              textDecoration: "none",
+              fontWeight: "bold"
+            }}
+          >
+            WhatsApp Share
+          </a>
 
-        <button
-          type="button"
-          onClick={() => {
-            const newsUrl =
-              "https://www.sidhnathdesewadar.com/news/" + encodeURIComponent(p.id);
+          <a
+            href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(newsUrl)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              background: "#1877F2",
+              color: "#fff",
+              padding: "11px 16px",
+              borderRadius: "8px",
+              textDecoration: "none",
+              fontWeight: "bold"
+            }}
+          >
+            Facebook Share
+          </a>
 
-            const shareText =
-              p.headline + "\n" + p.details + "\n" + newsUrl;
+          <button
+            type="button"
+            onClick={() => {
+              if (navigator.share) {
+                navigator.share({
+                  title: p.headline,
+                  url: newsUrl
+                }).catch(() => {});
+              } else {
+                navigator.clipboard.writeText(p.headline + "\n" + newsUrl);
+                alert("News copied!");
+              }
+            }}
+            style={{
+              background: "#444",
+              color: "#fff",
+              padding: "11px 16px",
+              border: "none",
+              borderRadius: "8px",
+              fontWeight: "bold",
+              cursor: "pointer"
+            }}
+          >
+            Other Share
+          </button>
+        </div>
 
-            if (navigator.share) {
-              navigator.share({
-                title: p.headline,
-                text: p.details,
-                url: newsUrl
-              }).catch(() => {});
-            } else {
-              navigator.clipboard.writeText(shareText);
-              alert("News copied!");
-            }
-          }}
-          style={{
-            background: "#444",
-            color: "#fff",
-            padding: "11px 16px",
-            border: "none",
-            borderRadius: "8px",
-            fontWeight: "bold",
-            cursor: "pointer"
-          }}
-        >
-          Other Share
-        </button>
-      </div>
-
-      {extra}
-    </article>
-  );
+        {extra}
+      </article>
+    );
+  };
 
   return (
     <main style={S.main}>
